@@ -1,0 +1,6 @@
+app_id,policy_id,endorsement_type,effective_date,status,notes
+B001,P001,Additional Insured,2025-12-01,Pending,Adding subsidiary company
+B002,P002,Coverage Extension,2025-11-15,Approved,Extended cyber coverage
+B003,P003,Location Change,2025-11-20,In Progress,New warehouse address
+B004,P006,Coverage Increase,2025-12-05,Pending Review,Increased limits for new project
+B005,P010,Policy Modification,2025-12-02,Approved,Added cloud services coverage

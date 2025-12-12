@@ -1,0 +1,6 @@
+teams_id,message,date,channel,participants,policy_id
+T001,Acme renewal looking good for December closure,2025-11-26,Renewals Team,broker1;broker2;manager,P001
+T002,TechStart requested quote comparison from 3 carriers,2025-11-21,Commercial Lines,broker2;underwriter1,P002
+T003,Global Logistics claim resolved - proceeding with renewal,2025-11-28,Claims Team,broker1;claims_adj;manager,P003
+T004,MediCare decision expected this week,2025-12-01,Healthcare Team,broker3;specialist1,P004
+T005,RetailMax adding 2 new locations to policy,2025-11-23,Commercial Lines,broker2;broker4,P005

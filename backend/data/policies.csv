@@ -1,0 +1,21 @@
+policy_id,client_name,expiry_date,premium,status,carrier,policy_type
+P001,Acme Corporation,2025-12-30,150000,Active,Liberty Mutual,Commercial
+P002,TechStart Inc,2026-01-15,75000,Active,AIG,Professional Liability
+P003,Global Logistics LLC,2026-01-20,220000,Active,Chubb,Commercial
+P004,MediCare Solutions,2025-12-28,95000,Active,Hartford,Healthcare
+P005,RetailMax Group,2026-02-10,180000,Active,Travelers,Commercial
+P006,BuildRight Construction,2026-01-05,310000,Active,Zurich,Construction
+P007,FinServe Partners,2026-02-28,125000,Active,AIG,Financial Services
+P008,EduTech Academy,2025-12-20,65000,Active,Liberty Mutual,Education
+P009,AutoDrive Motors,2026-01-25,275000,Active,Progressive,Auto Dealership
+P010,CloudHost Services,2026-03-15,88000,Active,Chubb,Technology
+P011,FreshFarm Organics,2026-02-05,42000,Active,Nationwide,Agriculture
+P012,LegalEase Partners,2025-12-25,155000,Active,Hartford,Professional Liability
+P013,ManufacturePro Inc,2026-01-30,425000,Active,Travelers,Manufacturing
+P014,HealthPlus Clinics,2026-02-20,195000,Active,United Healthcare,Healthcare
+P015,SecureIT Solutions,2026-03-10,105000,Active,AIG,Cyber Security
+P016,WealthManage Advisors,2025-12-31,78000,Active,Chubb,Financial Services
+P017,QuickShip Logistics,2026-01-18,165000,Active,Zurich,Transportation
+P018,GreenEnergy Co,2026-02-15,235000,Active,Liberty Mutual,Energy
+P019,PharmaLife Labs,2026-03-05,385000,Active,Hartford,Pharmaceutical
+P020,DesignStudio Creative,2026-01-12,52000,Active,Travelers,Professional Services

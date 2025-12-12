@@ -1,0 +1,11 @@
+event_id,title,date,attendees,notes,policy_id
+C001,Acme Renewal Discussion,2025-12-10,john@acmecorp.com;broker@insurance.com,Review renewal options and pricing,P001
+C002,TechStart Policy Review,2025-12-15,sarah@techstart.com;broker@insurance.com;underwriter@aig.com,Comprehensive policy review meeting,P002
+C003,Global Logistics Check-in,2025-12-08,claims@globallogistics.com;broker@insurance.com,Discuss recent claims and renewal impact,P003
+C004,MediCare Renewal Meeting,2025-12-12,admin@medicare.com;broker@insurance.com,Final renewal decision meeting,P004
+C005,RetailMax Coverage Planning,2025-12-18,cfo@retailmax.com;broker@insurance.com,Plan coverage for new store locations,P005
+C006,BuildRight Risk Assessment,2025-12-09,pm@buildright.com;broker@insurance.com;safety@buildright.com,On-site safety and risk review,P006
+C007,FinServe Rate Negotiation,2025-12-14,finance@finserve.com;broker@insurance.com,Negotiate renewal rates with carrier,P007
+C008,EduTech Policy Update,2025-12-11,admin@edutech.com;broker@insurance.com,Update policy for new campus,P008
+C009,AutoDrive Expansion Call,2025-12-16,risk@autodrive.com;broker@insurance.com,Discuss multi-location expansion,P009
+C010,CloudHost Cyber Review,2025-12-20,it@cloudhost.com;broker@insurance.com;cyber@chubb.com,Review cyber security coverage,P010

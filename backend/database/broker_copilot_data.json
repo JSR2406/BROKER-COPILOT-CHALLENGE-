@@ -1,0 +1,110 @@
+[
+    {
+        "client": {
+            "id": "SCR-0b810b6f4c20",
+            "name": "Global Technologies",
+            "segment": "CLIENT_SEGMENT_RISK_MGMT"
+        },
+        "placement": {
+            "id": "SCR-76fd0b40a1cb",
+            "name": "SCR-8d9f15ee3a3c",
+            "created_date": "2025-04-24T06:37:09.314837765",
+            "effective_date": "30/09/25",
+            "expiry_date": "30/09/26",
+            "status": "Quote",
+            "renewal_status": "In progress",
+            "renewal_status_code": "RENEWAL_STATUS_IN_PROGRESS",
+            "production_code": "PROD-2025-001"
+        },
+        "policy": {
+            "coverage": "General Liability",
+            "product_line": "Energy and Power",
+            "limit": 3558700.0,
+            "premium": {
+                "coverage_amount": 65304.28,
+                "tria": 1881.62,
+                "total": 67311.79
+            },
+            "commission": {
+                "percentage": 8,
+                "amount": 5760.41
+            }
+        },
+        "carrier": {
+            "id": "0498",
+            "name": "Eastern Risk Management",
+            "participation_status": "QUOTATION_STATUS_QUOTED",
+            "participation_percentage": 100,
+            "integration": "Not Applicable"
+        },
+        "broker": {
+            "id": "SCR-c54656cdfecb",
+            "name": "Kimberly Jackson",
+            "specialist": "Mary Jackson"
+        },
+        "submission": {
+            "sent_date": "-",
+            "response_date": "29/07/25",
+            "declination_reason": null
+        },
+        "flags": {
+            "is_incumbent": false,
+            "is_renewal": false,
+            "non_admitted_market": false
+        }
+    },
+    {
+        "client": {
+            "id": "SCR-cfcd65ae0f7a",
+            "name": "Apex Enterprises",
+            "segment": "CLIENT_SEGMENT_MIDDLE_MKT"
+        },
+        "placement": {
+            "id": "SCR-07c81694713d",
+            "name": "SCR-6b2e08c3f11d",
+            "created_date": "2025-04-25T15:21:40.575782415",
+            "effective_date": "15/09/25",
+            "expiry_date": "15/09/26",
+            "status": "Quote",
+            "renewal_status": "In progress",
+            "renewal_status_code": "RENEWAL_STATUS_IN_PROGRESS",
+            "production_code": "PROD-2025-002"
+        },
+        "policy": {
+            "coverage": "General Liability",
+            "product_line": "Casualty",
+            "limit": 82254400.0,
+            "premium": {
+                "coverage_amount": 1245816.0,
+                "tria": 35880.46,
+                "total": 1281696.46
+            },
+            "commission": {
+                "percentage": 10,
+                "amount": 128169.65
+            }
+        },
+        "carrier": {
+            "id": "0612",
+            "name": "Premier Insurance Group",
+            "participation_status": "QUOTATION_STATUS_BOUND",
+            "participation_percentage": 100,
+            "integration": "Integrated"
+        },
+        "broker": {
+            "id": "SCR-a12345bcdefg",
+            "name": "Robert Chen",
+            "specialist": "Lisa Wang"
+        },
+        "submission": {
+            "sent_date": "15/06/25",
+            "response_date": "22/06/25",
+            "declination_reason": null
+        },
+        "flags": {
+            "is_incumbent": true,
+            "is_renewal": true,
+            "non_admitted_market": false
+        }
+    }
+]

@@ -1,0 +1,21 @@
+email_id,subject,date,from_address,to_address,body_snippet,policy_id
+E001,RE: Policy Renewal Discussion,2025-11-25,john@acmecorp.com,broker@insurance.com,Thanks for reaching out. We'd like to discuss renewal options...,P001
+E002,Renewal Quote Request,2025-11-20,sarah@techstart.com,broker@insurance.com,Could you provide updated quotes for our upcoming renewal?,P002
+E003,Claims Update - Policy P003,2025-11-28,claims@globallogistics.com,broker@insurance.com,Following up on the claim filed last month. Status update needed...,P003
+E004,Meeting Confirmation,2025-12-01,admin@medicare.com,broker@insurance.com,Confirming our meeting scheduled for next week to discuss renewal...,P004
+E005,Policy Coverage Questions,2025-11-22,cfo@retailmax.com,broker@insurance.com,We have some questions about extending coverage limits...,P005
+E006,Renewal Timeline,2025-11-30,pm@buildright.com,broker@insurance.com,What's the deadline for renewal decisions? Need internal approval...,P006
+E007,Rate Increase Concerns,2025-11-27,finance@finserve.com,broker@insurance.com,Received the renewal quote. The rate increase seems high...,P007
+E008,Certificate of Insurance Request,2025-11-18,admin@edutech.com,broker@insurance.com,We need updated certificates for the upcoming semester...,P008
+E009,RE: Multi-Location Coverage,2025-11-29,risk@autodrive.com,broker@insurance.com,Following up on our discussion about expanding to 3 new locations...,P009
+E010,Cyber Coverage Addition,2025-12-02,it@cloudhost.com,broker@insurance.com,Interested in adding cyber liability coverage to our renewal...,P010
+E011,Policy Documents Request,2025-11-24,owner@freshfarm.com,broker@insurance.com,Please send current policy documents for our review...,P011
+E012,Renewal Meeting Notes,2025-11-26,partner@legalease.com,broker@insurance.com,Thanks for the detailed meeting notes. We'll review internally...,P012
+E013,Quote Comparison,2025-12-01,cfo@manufacturepro.com,broker@insurance.com,Can you provide quotes from 2-3 carriers for comparison?,P013
+E014,Employee Benefits Discussion,2025-11-23,hr@healthplus.com,broker@insurance.com,We'd like to bundle employee benefits with property coverage...,P014
+E015,Risk Assessment Report,2025-11-29,security@secureit.com,broker@insurance.com,Completed our annual risk assessment. Sharing results...,P015
+E016,Renewal Reminder,2025-12-03,broker@insurance.com,cfo@wealthmanage.com,Your policy expires in 28 days. Let's schedule a review call...,P016
+E017,Carrier Change Request,2025-11-21,ops@quickship.com,broker@insurance.com,We're considering switching carriers. What are our options?,P017
+E018,Green Certification Impact,2025-11-28,sustainability@greenenergy.com,broker@insurance.com,How does our new green certification affect our premiums?,P018
+E019,RE: Regulatory Compliance,2025-12-02,compliance@pharmalife.com,broker@insurance.com,Need coverage that meets new FDA regulatory requirements...,P019
+E020,Portfolio Review Request,2025-11-25,owner@designstudio.com,broker@insurance.com,Time for our annual insurance portfolio review...,P020
