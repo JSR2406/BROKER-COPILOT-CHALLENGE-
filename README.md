@@ -1,6 +1,6 @@
 # Broker Copilot - AI-Powered Renewal Orchestration Assistant
 
-A production-ready AI agent system with **Voice Assistant** that helps insurance brokers manage renewal pipelines, generate client briefs, and answer questions using live data from multiple sources.
+An experimental AI agent system with **Voice Assistant** that helps insurance brokers manage renewal pipelines, generate client briefs, and answer questions using live data from multiple sources.
 
 🎤 **NEW**: Voice-enabled QA with speech-to-text input and text-to-speech output!
 
@@ -337,3 +337,17 @@ For issues or questions:
 - Pydantic
 
 **Version:** 1.0.0
+
+## Engineering review
+
+| Implementation area | Code or documentation |
+| --- | --- |
+| Renewal orchestration and service logic | [`backend`](backend) |
+| Broker dashboard | [`frontend`](frontend) |
+| Voice design | [`VOICE_ASSISTANT.md`](VOICE_ASSISTANT.md) |
+| System test entry | [`test_system.py`](test_system.py) |
+| Recorded verification | [`TEST_REPORT.md`](TEST_REPORT.md) |
+
+Use fictional broker/client records. Validate brief generation and provider failures independently; historical reports do not certify the current build.
+
+For code review, open a scoped [issue](https://github.com/JSR2406/BROKER-COPILOT-CHALLENGE-/issues) or [pull request](https://github.com/JSR2406/BROKER-COPILOT-CHALLENGE-/pulls) with a reproducible case and the relevant verification result.
