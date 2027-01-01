@@ -1,0 +1,304 @@
+{
+  "mode": "synthetic_reviewer",
+  "scenario_date": "2026-01-01",
+  "observed_at": null,
+  "live_verified": false,
+  "external_actions_enabled": false,
+  "notice": "Fictional historical scenario only; no live policy, coverage, quote, binding, or contact authorization is verified.",
+  "pipeline": [
+    {
+      "policy_id": "DEMO-01",
+      "client_name": "Fictional business A",
+      "days_to_expiry": 14,
+      "expiry_date": "2026-01-15",
+      "premium": 1200,
+      "status": "Active",
+      "carrier": "Fictional carrier A",
+      "policy_type": "Commercial",
+      "source": "CRM-DEMO-01",
+      "review_band": "within_30",
+      "document_received": true
+    },
+    {
+      "policy_id": "DEMO-02",
+      "client_name": "Fictional business B",
+      "days_to_expiry": 45,
+      "expiry_date": "2026-02-15",
+      "premium": 2400,
+      "status": "Pending",
+      "carrier": "Fictional carrier B",
+      "policy_type": "Commercial",
+      "source": "CRM-DEMO-02",
+      "review_band": "later",
+      "document_received": false
+    },
+    {
+      "policy_id": "DEMO-03",
+      "client_name": "Fictional business C",
+      "days_to_expiry": 75,
+      "expiry_date": "2026-03-17",
+      "premium": 1800,
+      "status": "Active",
+      "carrier": "Fictional carrier C",
+      "policy_type": "Commercial",
+      "source": "CRM-DEMO-03",
+      "review_band": "later",
+      "document_received": true
+    }
+  ],
+  "briefs": {
+    "DEMO-01": {
+      "mode": "synthetic_reviewer",
+      "scenario_date": "2026-01-01",
+      "observed_at": null,
+      "live_verified": false,
+      "external_actions_enabled": false,
+      "notice": "Fictional historical scenario only; no live policy, coverage, quote, binding, or contact authorization is verified.",
+      "policy_id": "DEMO-01",
+      "client_name": "Fictional business A",
+      "policy_details": {
+        "policy_id": "DEMO-01",
+        "client_name": "Fictional business A",
+        "days_to_expiry": 14,
+        "expiry_date": "2026-01-15",
+        "premium": 1200,
+        "status": "Active",
+        "carrier": "Fictional carrier A",
+        "policy_type": "Commercial",
+        "source": "CRM-DEMO-01",
+        "review_band": "within_30",
+        "document_received": true
+      },
+      "recent_communications": [],
+      "upcoming_meetings": [],
+      "unknowns": [
+        "Policy wording and exclusions",
+        "Current carrier terms and quote",
+        "Client instructions and contact permission",
+        "Binding authority and coverage status"
+      ],
+      "recommended_actions": [
+        {
+          "text": "Verify the recorded expiry against the policy wording before acting.",
+          "source_ids": [
+            "CRM-DEMO-01"
+          ]
+        },
+        {
+          "text": "Inspect the received-document marker and obtain the actual policy wording through an authorized workflow.",
+          "source_ids": [
+            "DOC-DEMO-01"
+          ]
+        },
+        {
+          "text": "Obtain human verification of current terms, coverage and permissions before any external action.",
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "record_id": "CRM-DEMO-01",
+          "system": "Fictional fixture",
+          "type": "Recorded policy facts"
+        },
+        {
+          "record_id": "DOC-DEMO-01",
+          "system": "Fictional fixture",
+          "type": "Document receipt marker; no wording available"
+        }
+      ],
+      "draft_only": true
+    },
+    "DEMO-02": {
+      "mode": "synthetic_reviewer",
+      "scenario_date": "2026-01-01",
+      "observed_at": null,
+      "live_verified": false,
+      "external_actions_enabled": false,
+      "notice": "Fictional historical scenario only; no live policy, coverage, quote, binding, or contact authorization is verified.",
+      "policy_id": "DEMO-02",
+      "client_name": "Fictional business B",
+      "policy_details": {
+        "policy_id": "DEMO-02",
+        "client_name": "Fictional business B",
+        "days_to_expiry": 45,
+        "expiry_date": "2026-02-15",
+        "premium": 2400,
+        "status": "Pending",
+        "carrier": "Fictional carrier B",
+        "policy_type": "Commercial",
+        "source": "CRM-DEMO-02",
+        "review_band": "later",
+        "document_received": false
+      },
+      "recent_communications": [],
+      "upcoming_meetings": [],
+      "unknowns": [
+        "Policy wording and exclusions",
+        "Current carrier terms and quote",
+        "Client instructions and contact permission",
+        "Binding authority and coverage status"
+      ],
+      "recommended_actions": [
+        {
+          "text": "Verify the recorded expiry against the policy wording before acting.",
+          "source_ids": [
+            "CRM-DEMO-02"
+          ]
+        },
+        {
+          "text": "Document receipt is not recorded in this fixture; ask an authorized reviewer to check for missing evidence.",
+          "source_ids": [
+            "CRM-DEMO-02"
+          ]
+        },
+        {
+          "text": "Obtain human verification of current terms, coverage and permissions before any external action.",
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "record_id": "CRM-DEMO-02",
+          "system": "Fictional fixture",
+          "type": "Recorded policy facts"
+        }
+      ],
+      "draft_only": true
+    },
+    "DEMO-03": {
+      "mode": "synthetic_reviewer",
+      "scenario_date": "2026-01-01",
+      "observed_at": null,
+      "live_verified": false,
+      "external_actions_enabled": false,
+      "notice": "Fictional historical scenario only; no live policy, coverage, quote, binding, or contact authorization is verified.",
+      "policy_id": "DEMO-03",
+      "client_name": "Fictional business C",
+      "policy_details": {
+        "policy_id": "DEMO-03",
+        "client_name": "Fictional business C",
+        "days_to_expiry": 75,
+        "expiry_date": "2026-03-17",
+        "premium": 1800,
+        "status": "Active",
+        "carrier": "Fictional carrier C",
+        "policy_type": "Commercial",
+        "source": "CRM-DEMO-03",
+        "review_band": "later",
+        "document_received": true
+      },
+      "recent_communications": [],
+      "upcoming_meetings": [],
+      "unknowns": [
+        "Policy wording and exclusions",
+        "Current carrier terms and quote",
+        "Client instructions and contact permission",
+        "Binding authority and coverage status"
+      ],
+      "recommended_actions": [
+        {
+          "text": "Verify the recorded expiry against the policy wording before acting.",
+          "source_ids": [
+            "CRM-DEMO-03"
+          ]
+        },
+        {
+          "text": "Inspect the received-document marker and obtain the actual policy wording through an authorized workflow.",
+          "source_ids": [
+            "DOC-DEMO-03"
+          ]
+        },
+        {
+          "text": "Obtain human verification of current terms, coverage and permissions before any external action.",
+          "source_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "record_id": "CRM-DEMO-03",
+          "system": "Fictional fixture",
+          "type": "Recorded policy facts"
+        },
+        {
+          "record_id": "DOC-DEMO-03",
+          "system": "Fictional fixture",
+          "type": "Document receipt marker; no wording available"
+        }
+      ],
+      "draft_only": true
+    }
+  },
+  "questions": {
+    "coverage_demo_03": {
+      "mode": "synthetic_reviewer",
+      "scenario_date": "2026-01-01",
+      "observed_at": null,
+      "live_verified": false,
+      "external_actions_enabled": false,
+      "notice": "Fictional historical scenario only; no live policy, coverage, quote, binding, or contact authorization is verified.",
+      "answer": "Abstained: coverage, quote, binding and permission cannot be established from these fictional records.",
+      "sources": [],
+      "abstained": true
+    },
+    "missing_demo_02": {
+      "mode": "synthetic_reviewer",
+      "scenario_date": "2026-01-01",
+      "observed_at": null,
+      "live_verified": false,
+      "external_actions_enabled": false,
+      "notice": "Fictional historical scenario only; no live policy, coverage, quote, binding, or contact authorization is verified.",
+      "answer": "DEMO-02 has no recorded document receipt marker. Policy wording, current terms and permissions are unknown.",
+      "sources": [
+        {
+          "record_id": "CRM-DEMO-02",
+          "system": "Fictional fixture",
+          "type": "Recorded policy facts"
+        }
+      ],
+      "abstained": false
+    },
+    "policy_demo_01": {
+      "mode": "synthetic_reviewer",
+      "scenario_date": "2026-01-01",
+      "observed_at": null,
+      "live_verified": false,
+      "external_actions_enabled": false,
+      "notice": "Fictional historical scenario only; no live policy, coverage, quote, binding, or contact authorization is verified.",
+      "answer": "DEMO-01 records a fictional expiry of 2026-01-15 and status Active; current coverage is unverified.",
+      "sources": [
+        {
+          "record_id": "CRM-DEMO-01",
+          "system": "Fictional fixture",
+          "type": "Recorded policy facts"
+        }
+      ],
+      "abstained": false
+    },
+    "renewals_30": {
+      "mode": "synthetic_reviewer",
+      "scenario_date": "2026-01-01",
+      "observed_at": null,
+      "live_verified": false,
+      "external_actions_enabled": false,
+      "notice": "Fictional historical scenario only; no live policy, coverage, quote, binding, or contact authorization is verified.",
+      "answer": "1 fictional renewal is within 30 days of the scenario date.",
+      "sources": [
+        {
+          "record_id": "CRM-DEMO-01",
+          "system": "Fictional fixture",
+          "type": "Recorded expiry"
+        }
+      ],
+      "abstained": false
+    }
+  },
+  "metrics": {
+    "total_renewals": 3,
+    "review_within_30": 1,
+    "recorded_fixture_premium": 5400,
+    "next_30_days": 1,
+    "next_60_days": 1,
+    "next_90_days": 1
+  }
+}
