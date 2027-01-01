@@ -1,141 +1,54 @@
-from fastapi import FastAPI, HTTPException
+"""Offline reviewer API. Legacy connectors/agents are not imported or mounted."""
+from typing import Literal
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-from typing import List, Dict
-from datetime import datetime
+from app import reviewer as r
+import json
 
-from app.agents.pipeline_agent import pipeline_agent
-from app.agents.brief_agent import brief_agent
-from app.agents.qa_agent import qa_agent
-from app.models.schemas import QARequest, QAResponse, Brief
-
-# Initialize FastAPI
-app = FastAPI(
-    title="Broker Copilot API",
-    description="AI-Powered Renewal Orchestration Assistant",
-    version="1.0.0"
-)
-
-# CORS middleware
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # In production, specify exact origins
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-# Health check
+app = FastAPI(title="Broker Copilot fictional reviewer", version="2.0")
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"], allow_methods=["GET","POST"], allow_headers=["Content-Type"])
+@app.exception_handler(RequestValidationError)
+async def bad_input(request, exc):
+    return JSONResponse({"detail":"Invalid reviewer input"}, status_code=422)
+@app.middleware("http")
+async def safe_headers(request, call_next):
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-store"
+    return response
 @app.get("/")
-def root():
-    return {
-        "message": "Broker Copilot API",
-        "version": "1.0.0",
-        "status": "operational",
-        "timestamp": datetime.now().isoformat()
-    }
-
 @app.get("/health")
-def health_check():
-    return {
-        "status": "healthy",
-        "connectors": {
-            "crm": "connected",
-            "email": "connected",
-            "calendar": "connected",
-            "teams": "connected",
-            "broker_app": "connected"
-        }
-    }
-
-# Pipeline endpoints
+def health():
+    return {**r.metadata(), "status": "process_running", "connectors": "disabled"}
 @app.get("/api/pipeline")
-def get_pipeline(days: int = 90, status: str = None):
-    """Get renewal pipeline"""
-    try:
-        pipeline = pipeline_agent.populate_pipeline(days=days, filter_status=status)
-        return {
-            "success": True,
-            "count": len(pipeline),
-            "renewals": pipeline,
-            "timestamp": datetime.now().isoformat()
-        }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-
+def pipeline(days: int=Query(90, ge=1, le=180), status: Literal["Active","Pending","Expired","Cancelled"]|None=None):
+    rows = r.pipeline(days, status)
+    return {**r.metadata(), "success": True, "count": len(rows), "renewals": rows}
 @app.get("/api/pipeline/priority/{policy_id}")
-def explain_priority(policy_id: str):
-    """Explain priority score for a policy"""
-    try:
-        pipeline = pipeline_agent.populate_pipeline()
-        explanation = pipeline_agent.explain_priority(policy_id, pipeline)
-        return {
-            "success": True,
-            "data": explanation
-        }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-
-# Brief endpoints
+def priority(policy_id: str):
+    row = r.policy(policy_id)
+    if row is None: raise HTTPException(404, "Unknown fictional policy")
+    return {**r.metadata(), "success": True, "data":{"review_band":row["review_band"],"days_to_expiry":row["days_to_expiry"],"sources":[r.cite(row["source"],"Recorded expiry")],"explanation":"Ordered only by recorded fictional expiry; not a risk score."}}
 @app.post("/api/brief/{policy_id}")
-def generate_brief(policy_id: str):
-    """Generate one-page renewal brief"""
-    try:
-        brief = brief_agent.generate_brief(policy_id)
-        return {
-            "success": True,
-            "brief": brief.dict(),
-            "generation_time": "< 10 seconds"
-        }
-    except ValueError as e:
-        raise HTTPException(status_code=404, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-
-# QA endpoints
+def brief(policy_id: str):
+    result = r.brief(policy_id)
+    if result is None: raise HTTPException(404, "Unknown fictional policy")
+    return {**r.metadata(), "success": True, "brief": result}
 @app.post("/api/qa")
-def ask_question(request: QARequest):
-    """Answer broker questions using live data"""
+async def qa(request: Request):
+    # Never accept or echo arbitrary customer messages; only a preset identifier.
+    body = bytearray()
+    async for chunk in request.stream():
+        if len(body)+len(chunk)>512: raise HTTPException(413,"Reviewer input too large")
+        body.extend(chunk)
     try:
-        response = qa_agent.answer_question(request.question)
-        return {
-            "success": True,
-            "data": response
-        }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-
-# Analytics endpoints
+        payload=json.loads(body)
+    except (ValueError, UnicodeError):
+        raise HTTPException(422,"Invalid reviewer input")
+    if not isinstance(payload,dict) or set(payload)!={"question"} or not isinstance(payload["question"],str) or payload["question"] not in r.QUESTIONS:
+        raise HTTPException(422,"Select a fictional reviewer question")
+    return {**r.metadata(),"success":True,"data":r.qa(payload["question"])}
 @app.get("/api/analytics/summary")
-def get_analytics_summary():
-    """Get high-level analytics"""
-    try:
-        pipeline = pipeline_agent.populate_pipeline(days=180)
-        
-        # Calculate metrics
-        total_renewals = len(pipeline)
-        high_priority = len([p for p in pipeline if p['priority_score'] >= 70])
-        total_premium_at_risk = sum(p['premium'] for p in pipeline)
-        
-        # Group by expiry window
-        next_30 = len([p for p in pipeline if p['expiry_date'] <= '2026-01-05'])
-        next_60 = len([p for p in pipeline if p['expiry_date'] <= '2026-02-05']) - next_30
-        next_90 = len([p for p in pipeline if p['expiry_date'] <= '2026-03-05']) - next_30 - next_60
-        
-        return {
-            "success": True,
-            "metrics": {
-                "total_renewals": total_renewals,
-                "high_priority_count": high_priority,
-                "total_premium_at_risk": round(total_premium_at_risk, 2),
-                "next_30_days": next_30,
-                "next_60_days": next_60,
-                "next_90_days": next_90
-            },
-            "timestamp": datetime.now().isoformat()
-        }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+def analytics():
+    return {**r.metadata(),"success":True,"metrics":r.analytics()}
